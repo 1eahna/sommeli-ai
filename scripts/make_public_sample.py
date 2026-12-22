@@ -4,8 +4,9 @@
     python scripts/make_public_sample.py data/private/tastings.csv data/sample/tastings.csv
 
 Works from an allowlist: a column that isn't named here can't leak. That leaves out
-where and with whom you drank it, your notes and your inventory. Dates are cut to
-the first of the month (or of the year with --dates year).
+where and with whom you drank it, and your inventory. Dates are cut to the first of
+the month (or of the year with --dates year). Tasting notes are left out unless you
+add --include-notes, so read them first.
 """
 import argparse, csv, re
 
@@ -14,6 +15,7 @@ from pathlib import Path
 
 PUBLIC = ["tasting_id", "producer", "varietal", "vintage", "wine_name", "country", "region",
           "sub_region", "cost", "tasted_on", "buy_again", "rating", "est_retail", "method"]
+OPTIONAL = ["tasting_notes"]
 
 
 def blur_date(value, keep):
@@ -30,11 +32,13 @@ def main():
     p.add_argument("--dates", choices=["month", "year"], default="month")
     p.add_argument("--remove", action="append", default=[], metavar="TEXT",
                    help="text to cut from wine names, such as a shop or a person; repeatable")
+    p.add_argument("--include-notes", action="store_true", help="publish tasting notes too")
     a = p.parse_args()
+    columns = PUBLIC + (OPTIONAL if a.include_notes else [])
 
     rows = pick(*read_rows(a.source), TASTINGS, ["producer", "varietal", "wine_name", "rating"], a.source)
     with open(a.target, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, PUBLIC, extrasaction="ignore", lineterminator="\n")
+        w = csv.DictWriter(f, columns, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for i, r in enumerate(rows, 1):
             r["tasting_id"] = r["tasting_id"] or f"T{i:04d}"

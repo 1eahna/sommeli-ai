@@ -4,8 +4,8 @@ A small dbt project that turns a personal wine log into a palate profile: what y
 don't, and which grapes to try next. It runs on your laptop with DuckDB, so there's no warehouse
 account to set up.
 
-The repo ships with a real tasting log of 220 wines. Where and with whom they were drunk, exact
-dates and tasting notes have been removed.
+The repo ships with a real tasting log of 220 wines, candid tasting notes included. Where and
+with whom they were drunk, and the exact dates, have been removed.
 
 ## Quick start
 
@@ -87,6 +87,7 @@ dbt build --profiles-dir . --vars '{legacy_scoring: true}'
 ## Publishing your own log
 
 `scripts/make_public_sample.py` keeps only an approved list of columns and cuts dates to the month.
+Tasting notes stay out unless you add `--include-notes`.
 Read the result before committing it: regions and months together can still hint at a trip.
 Use `--dates year` to hide more.
 
