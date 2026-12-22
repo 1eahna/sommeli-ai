@@ -1,0 +1,7 @@
+sommeli:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('WINE_DB', 'wine.duckdb') }}"
+      threads: 4

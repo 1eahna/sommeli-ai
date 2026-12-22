@@ -1,0 +1,34 @@
+version: 2
+models:
+  - name: fct_tastings
+    description: One row per wine per tasting, including wines that weren't rated.
+    columns:
+      - name: tasting_id
+        data_tests: [unique, not_null]
+      - name: wine_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_wine'), field: wine_key}
+      - name: cost
+        description: Price paid, or the estimated retail price if that's missing.
+  - name: dim_wine
+    columns:
+      - name: wine_key
+        data_tests: [unique, not_null]
+  - name: dim_grape
+    columns:
+      - name: grape
+        data_tests: [unique, not_null]
+  - name: bridge_wine_grape
+    description: Links wines to grapes. Multiply by share so a blend counts once in total.
+    columns:
+      - name: wine_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_wine'), field: wine_key}
+      - name: grape
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_grape'), field: grape}

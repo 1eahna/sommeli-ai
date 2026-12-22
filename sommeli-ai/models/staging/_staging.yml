@@ -1,0 +1,42 @@
+version: 2
+models:
+  - name: stg_tastings
+    description: Typed tasting log, one row per wine per tasting.
+    columns:
+      - name: tasting_id
+        data_tests: [unique, not_null]
+      - name: rating
+        description: 5 loved, 4 liked, 3 neutral, 2 disliked, 1 hated. Empty if not rated.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4, 5], quote: false}
+      - name: vintage_year
+      - name: age_statement_years
+        description: Age on the label, such as 10 for a 10-year tawny.
+  - name: stg_grapes
+    columns:
+      - name: grape
+        data_tests: [unique, not_null]
+  - name: stg_grape_aliases
+    columns:
+      - name: label_key
+        data_tests: [unique, not_null]
+      - name: grape
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_grapes'), field: grape}
+              config: {severity: warn}
+
+unit_tests:
+  - name: messy_text_is_parsed
+    description: Two-digit years, port ages, year ranges, padded prices and lowercase countries.
+    model: stg_tastings
+    given:
+      - input: source('raw', 'tastings')
+        rows:
+          - {tasting_id: a, tasted_on: 3/13/26, vintage: "10", cost: " $ 1,016.99 ", country: france, rating: "4"}
+          - {tasting_id: b, tasted_on: 3/13/2026, vintage: 2019-2020, cost: null, country: USA, rating: null}
+    expect:
+      rows:
+        - {tasting_id: a, tasted_on: 2026-03-13, vintage_year: null, age_statement_years: 10, cost_paid: 1016.99, country: France, rating: 4}
+        - {tasting_id: b, tasted_on: 2026-03-13, vintage_year: 2019, age_statement_years: null, cost_paid: null, country: USA, rating: null}

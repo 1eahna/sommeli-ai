@@ -1,0 +1,14 @@
+# Your real data never belongs in git
+data/private/*
+!data/private/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.xlsx
+.env
+
+target/
+logs/
+dbt_packages/
+.user.yml
+.venv/
+__pycache__/

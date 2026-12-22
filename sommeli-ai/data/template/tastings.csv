@@ -1,0 +1,2 @@
+tasting_id,producer,varietal,vintage,wine_name,country,region,sub_region,cost,tasted_on,buy_again,rating,tasting_notes,est_retail,method
+T0001,Example Cellars,Pinot Noir,2022,Hillside Pinot Noir,USA,Oregon,Willamette Valley,$24.00,6/14/2026,TRUE,4,cherry and a little smoke,,

@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: palate_weights
+    description: Likes and dislikes by signal. n is share-weighted, so blends give fractions.
+    columns:
+      - name: signal_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: [aromatic_character, style, fortified_style, fortified_all, flavor]}
+      - name: weight
+        data_tests: [not_null]
+  - name: grape_affinity
+    columns:
+      - name: grape
+        data_tests: [unique, not_null]
+  - name: method_affinity
+    columns:
+      - name: method
+        data_tests: [unique, not_null]
+  - name: grape_scores
+    description: Sort by score with is_tried = false for ideas on what to try next.
+    columns:
+      - name: grape
+        data_tests: [unique, not_null]

@@ -1,0 +1,3 @@
+producer,wine_name,field,corrected_value,reason
+Cerro col Sensi,Nobile,varietal,Sangiovese,Vino Nobile di Montepulciano is mainly Sangiovese; Montepulciano here is the town
+Fontanille,Primard,exclude,true,Same wine and tasting as the Fontenille Primard Syrah row

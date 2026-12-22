@@ -1,0 +1,21 @@
+label,grape,share,share_is_assumed
+70% Syrah · 30% Grenache,Syrah / Shiraz,0.7,false
+70% Syrah · 30% Grenache,Grenache / Garnacha,0.3,false
+"Red Blend - 82% Cabernet Sauvignon, 18% Cabernet Franc",Cabernet Sauvignon,0.82,false
+"Red Blend - 82% Cabernet Sauvignon, 18% Cabernet Franc",Cabernet Franc,0.18,false
+80% Cabernet 20% Merlot,Cabernet Sauvignon,0.8,false
+80% Cabernet 20% Merlot,Merlot,0.2,false
+red blend - Cab–Merlot,Cabernet Sauvignon,0.5,true
+red blend - Cab–Merlot,Merlot,0.5,true
+Cabernet Sauvignon / Syrah,Cabernet Sauvignon,0.5,true
+Cabernet Sauvignon / Syrah,Syrah / Shiraz,0.5,true
+"Cabernet Sauvignon, Grenache, Syrah",Cabernet Sauvignon,0.3334,true
+"Cabernet Sauvignon, Grenache, Syrah",Grenache / Garnacha,0.3333,true
+"Cabernet Sauvignon, Grenache, Syrah",Syrah / Shiraz,0.3333,true
+"Rhône Red Blend (Grenache, Syrah)",Grenache / Garnacha,0.5,true
+"Rhône Red Blend (Grenache, Syrah)",Syrah / Shiraz,0.5,true
+2021 gsm,Grenache / Garnacha,0.3334,true
+2021 gsm,Syrah / Shiraz,0.3333,true
+2021 gsm,Mourvedre / Monastrell,0.3333,true
+"Chardonnay, Rolle",Chardonnay,0.5,true
+"Chardonnay, Rolle",Vermentino,0.5,true

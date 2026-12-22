@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: int_tastings_corrected
+    description: Tastings after documented corrections, with a stable wine_key.
+    columns:
+      - name: tasting_id
+        data_tests: [unique, not_null]
+  - name: int_grape_labels
+    description: Lookup from any varietal spelling to a guide grape.
+    columns:
+      - name: label_key
+        data_tests: [unique, not_null]
+  - name: int_wine_grapes
+    description: Blend breakdown. share_is_assumed marks equal splits where the label gave no percentages.
+  - name: int_grape_flavors
+  - name: int_rated_wine_grapes
